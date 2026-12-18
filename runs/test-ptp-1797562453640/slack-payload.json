@@ -1,0 +1,40 @@
+{
+  "text": "CapyShift Morning Report (test-ptp-1797562453640): 7 fixed, 1 quarantined, SonarQube Gate: OK",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "CapyShift Morning Handover (test-ptp-1797562453640)"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Good morning! While you slept, your CapyShift crew handled fixed 7 issues, quarantined 1 risky items, SonarQube quality gate OK, tests passed=true. Every verified fix passed both the full test suite and the SonarQube Quality Gate — and we intentionally quarantined high-risk billing schema code for your morning review instead of guessing."
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Fixes Verified:*\n7"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*SonarQube Gate:*\nOK"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Quarantined for Human:*\n1"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Crash Recovery:*\nResumed cleanly (0 repeats)"
+        }
+      ]
+    }
+  ]
+}

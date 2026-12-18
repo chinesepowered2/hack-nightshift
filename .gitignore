@@ -1,0 +1,12 @@
+node_modules/
+.env
+coverage/
+*.tmp
+*.key
+.DS_Store
+demo-target/.capyshift-sandbox/
+runs/capyshift-memory.json
+runs/*/workspace/
+runs/*/tirion-sessions.json
+runs/*/checkpoint.json.tmp
+deliverables/tmp/

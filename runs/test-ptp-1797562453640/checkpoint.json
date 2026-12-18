@@ -1,0 +1,387 @@
+{
+  "savedAt": "2026-12-18T02:54:16.527Z",
+  "workflowRunId": "workflow_run_9ea8a57b-5dd6-4d15-8aa6-d3a3172b671c",
+  "checkpoint": {
+    "id": "workflow_checkpoint_b976dca9-42e8-4c57-a03c-9944c8b19535",
+    "phase": "finished",
+    "superstep": 7,
+    "createdAt": "2026-12-18T02:54:16.527Z",
+    "completedNodeIds": [
+      "input",
+      "scout_scan",
+      "triage_handoff",
+      "surgeon_fix",
+      "gatekeeper_verify",
+      "barista_summary",
+      "finalize_report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_scan",
+      "triage_handoff",
+      "surgeon_fix",
+      "gatekeeper_verify",
+      "barista_summary",
+      "finalize_report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-scan",
+      "scout-scan-triage-handoff",
+      "triage-handoff-surgeon-fix",
+      "surgeon-fix-gatekeeper-verify",
+      "gatekeeper-verify-barista-summary",
+      "barista-summary-finalize-report",
+      "finalize-report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "shiftId": "test-ptp-1797562453640"
+      },
+      "nodes": {
+        "input": {
+          "shiftId": "test-ptp-1797562453640"
+        },
+        "scout_scan": {
+          "id": "tool_call_486c009f-f7d6-45c7-ad88-8ad37b2b06f6",
+          "name": "scout_scan",
+          "ok": true,
+          "content": {
+            "source": "local-sonar-engine",
+            "issueCount": 8,
+            "beforeGate": "ERROR"
+          },
+          "metadata": {
+            "durationMs": 54
+          }
+        },
+        "triage_handoff": {
+          "id": "tool_call_90ee2714-007e-4081-a540-9331749832b1",
+          "name": "triage_handoff",
+          "ok": true,
+          "content": {
+            "approvedCount": 7,
+            "quarantinedCount": 1
+          },
+          "metadata": {
+            "durationMs": 412
+          }
+        },
+        "surgeon_fix": {
+          "id": "tool_call_b8930116-2869-42af-998f-e0e38df1d37a",
+          "name": "surgeon_fix",
+          "ok": true,
+          "content": {
+            "fixedCount": 7,
+            "failureCount": 0
+          },
+          "metadata": {
+            "durationMs": 523
+          }
+        },
+        "gatekeeper_verify": {
+          "id": "tool_call_be621fd4-487a-4a98-a655-3662537ee506",
+          "name": "gatekeeper_verify",
+          "ok": true,
+          "content": {
+            "testsPassed": true,
+            "afterGate": "OK",
+            "gatePassed": true
+          },
+          "metadata": {
+            "durationMs": 51
+          }
+        },
+        "barista_summary": {
+          "id": "run_ef1f4f26-1cfa-4189-bd5d-d9b33ba4f2b3",
+          "agentId": "barista-capybara",
+          "sessionId": "session_c2a64a70-2949-4236-99c2-7095ae47e2da",
+          "traceId": "trace_dd44f751-5af5-4042-9397-9ea08bf43805",
+          "content": "Good morning! While you slept, your CapyShift crew handled fixed 7 issues, quarantined 1 risky items, SonarQube quality gate OK, tests passed=true. Every verified fix passed both the full test suite and the SonarQube Quality Gate — and we intentionally quarantined high-risk billing schema code for your morning review instead of guessing.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "finalize_report": {
+          "id": "tool_call_43ef56b0-f198-453d-85f9-761fb97ae320",
+          "name": "finalize_report",
+          "ok": true,
+          "content": {
+            "shiftId": "test-ptp-1797562453640",
+            "gatePassed": true,
+            "fixedCount": 7,
+            "quarantinedCount": 1,
+            "htmlPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.html",
+            "mdPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.md",
+            "slackPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/slack-payload.json"
+          },
+          "metadata": {
+            "durationMs": 16
+          }
+        },
+        "final": {
+          "shiftId": "test-ptp-1797562453640",
+          "gatePassed": true,
+          "fixedCount": 7,
+          "quarantinedCount": 1,
+          "htmlPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.html",
+          "mdPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.md",
+          "slackPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/slack-payload.json"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-18T02:54:15.408Z",
+          "endedAt": "2026-12-18T02:54:15.412Z",
+          "input": {
+            "shiftId": "test-ptp-1797562453640"
+          },
+          "output": {
+            "shiftId": "test-ptp-1797562453640"
+          }
+        },
+        {
+          "nodeId": "scout_scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-18T02:54:15.414Z",
+          "endedAt": "2026-12-18T02:54:15.471Z",
+          "input": {
+            "shiftId": "test-ptp-1797562453640"
+          },
+          "output": {
+            "id": "tool_call_486c009f-f7d6-45c7-ad88-8ad37b2b06f6",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "source": "local-sonar-engine",
+              "issueCount": 8,
+              "beforeGate": "ERROR"
+            },
+            "metadata": {
+              "durationMs": 54
+            }
+          }
+        },
+        {
+          "nodeId": "triage_handoff",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-18T02:54:15.472Z",
+          "endedAt": "2026-12-18T02:54:15.884Z",
+          "input": {
+            "id": "tool_call_486c009f-f7d6-45c7-ad88-8ad37b2b06f6",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "source": "local-sonar-engine",
+              "issueCount": 8,
+              "beforeGate": "ERROR"
+            },
+            "metadata": {
+              "durationMs": 54
+            }
+          },
+          "output": {
+            "id": "tool_call_90ee2714-007e-4081-a540-9331749832b1",
+            "name": "triage_handoff",
+            "ok": true,
+            "content": {
+              "approvedCount": 7,
+              "quarantinedCount": 1
+            },
+            "metadata": {
+              "durationMs": 412
+            }
+          }
+        },
+        {
+          "nodeId": "surgeon_fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-18T02:54:15.884Z",
+          "endedAt": "2026-12-18T02:54:16.408Z",
+          "input": {
+            "id": "tool_call_90ee2714-007e-4081-a540-9331749832b1",
+            "name": "triage_handoff",
+            "ok": true,
+            "content": {
+              "approvedCount": 7,
+              "quarantinedCount": 1
+            },
+            "metadata": {
+              "durationMs": 412
+            }
+          },
+          "output": {
+            "id": "tool_call_b8930116-2869-42af-998f-e0e38df1d37a",
+            "name": "surgeon_fix",
+            "ok": true,
+            "content": {
+              "fixedCount": 7,
+              "failureCount": 0
+            },
+            "metadata": {
+              "durationMs": 523
+            }
+          }
+        },
+        {
+          "nodeId": "gatekeeper_verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-18T02:54:16.452Z",
+          "endedAt": "2026-12-18T02:54:16.504Z",
+          "input": {
+            "id": "tool_call_b8930116-2869-42af-998f-e0e38df1d37a",
+            "name": "surgeon_fix",
+            "ok": true,
+            "content": {
+              "fixedCount": 7,
+              "failureCount": 0
+            },
+            "metadata": {
+              "durationMs": 523
+            }
+          },
+          "output": {
+            "id": "tool_call_be621fd4-487a-4a98-a655-3662537ee506",
+            "name": "gatekeeper_verify",
+            "ok": true,
+            "content": {
+              "testsPassed": true,
+              "afterGate": "OK",
+              "gatePassed": true
+            },
+            "metadata": {
+              "durationMs": 51
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_be621fd4-487a-4a98-a655-3662537ee506",
+            "name": "gatekeeper_verify",
+            "ok": true,
+            "content": {
+              "testsPassed": true,
+              "afterGate": "OK",
+              "gatePassed": true
+            },
+            "metadata": {
+              "durationMs": 51
+            }
+          }
+        },
+        {
+          "nodeId": "barista_summary",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-18T02:54:16.505Z",
+          "endedAt": "2026-12-18T02:54:16.507Z",
+          "input": "Summarize shift test-ptp-1797562453640: fixed 7 issues, quarantined 1 risky items, SonarQube quality gate OK, tests passed=true.",
+          "output": {
+            "id": "run_ef1f4f26-1cfa-4189-bd5d-d9b33ba4f2b3",
+            "agentId": "barista-capybara",
+            "sessionId": "session_c2a64a70-2949-4236-99c2-7095ae47e2da",
+            "traceId": "trace_dd44f751-5af5-4042-9397-9ea08bf43805",
+            "content": "Good morning! While you slept, your CapyShift crew handled fixed 7 issues, quarantined 1 risky items, SonarQube quality gate OK, tests passed=true. Every verified fix passed both the full test suite and the SonarQube Quality Gate — and we intentionally quarantined high-risk billing schema code for your morning review instead of guessing.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_ef1f4f26-1cfa-4189-bd5d-d9b33ba4f2b3",
+          "runtimeTraceId": "trace_dd44f751-5af5-4042-9397-9ea08bf43805"
+        },
+        {
+          "nodeId": "finalize_report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-18T02:54:16.508Z",
+          "endedAt": "2026-12-18T02:54:16.525Z",
+          "input": {
+            "id": "run_ef1f4f26-1cfa-4189-bd5d-d9b33ba4f2b3",
+            "agentId": "barista-capybara",
+            "sessionId": "session_c2a64a70-2949-4236-99c2-7095ae47e2da",
+            "traceId": "trace_dd44f751-5af5-4042-9397-9ea08bf43805",
+            "content": "Good morning! While you slept, your CapyShift crew handled fixed 7 issues, quarantined 1 risky items, SonarQube quality gate OK, tests passed=true. Every verified fix passed both the full test suite and the SonarQube Quality Gate — and we intentionally quarantined high-risk billing schema code for your morning review instead of guessing.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_43ef56b0-f198-453d-85f9-761fb97ae320",
+            "name": "finalize_report",
+            "ok": true,
+            "content": {
+              "shiftId": "test-ptp-1797562453640",
+              "gatePassed": true,
+              "fixedCount": 7,
+              "quarantinedCount": 1,
+              "htmlPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.html",
+              "mdPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.md",
+              "slackPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/slack-payload.json"
+            },
+            "metadata": {
+              "durationMs": 16
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_43ef56b0-f198-453d-85f9-761fb97ae320",
+            "name": "finalize_report",
+            "ok": true,
+            "content": {
+              "shiftId": "test-ptp-1797562453640",
+              "gatePassed": true,
+              "fixedCount": 7,
+              "quarantinedCount": 1,
+              "htmlPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.html",
+              "mdPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.md",
+              "slackPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/slack-payload.json"
+            },
+            "metadata": {
+              "durationMs": 16
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-18T02:54:16.526Z",
+          "endedAt": "2026-12-18T02:54:16.526Z",
+          "input": {
+            "shiftId": "test-ptp-1797562453640",
+            "gatePassed": true,
+            "fixedCount": 7,
+            "quarantinedCount": 1,
+            "htmlPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.html",
+            "mdPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.md",
+            "slackPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/slack-payload.json"
+          },
+          "output": {
+            "shiftId": "test-ptp-1797562453640",
+            "gatePassed": true,
+            "fixedCount": 7,
+            "quarantinedCount": 1,
+            "htmlPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.html",
+            "mdPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.md",
+            "slackPath": "/home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/slack-payload.json"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "a4bc3a1cafe2ca5f9094b5ad3ac69d30ac78ee0f15a7c75e87352c30c79713f8"
+  }
+}

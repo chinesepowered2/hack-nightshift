@@ -1,0 +1,9 @@
+{"timestamp":"2026-12-18T02:54:15.413Z","phase":"after_superstep","superstep":0,"completed":["input"],"next":["scout_scan"]}
+{"timestamp":"2026-12-18T02:54:15.471Z","phase":"after_superstep","superstep":1,"completed":["input","scout_scan"],"next":["triage_handoff"]}
+{"timestamp":"2026-12-18T02:54:15.884Z","phase":"after_superstep","superstep":2,"completed":["input","scout_scan","triage_handoff"],"next":["surgeon_fix"]}
+{"timestamp":"2026-12-18T02:54:16.408Z","phase":"after_superstep","superstep":3,"completed":["input","scout_scan","triage_handoff","surgeon_fix"],"next":["gatekeeper_verify"]}
+{"timestamp":"2026-12-18T02:54:16.505Z","phase":"after_superstep","superstep":4,"completed":["input","scout_scan","triage_handoff","surgeon_fix","gatekeeper_verify"],"next":["barista_summary"]}
+{"timestamp":"2026-12-18T02:54:16.508Z","phase":"after_superstep","superstep":5,"completed":["input","scout_scan","triage_handoff","surgeon_fix","gatekeeper_verify","barista_summary"],"next":["finalize_report"]}
+{"timestamp":"2026-12-18T02:54:16.525Z","phase":"after_superstep","superstep":6,"completed":["input","scout_scan","triage_handoff","surgeon_fix","gatekeeper_verify","barista_summary","finalize_report"],"next":["final"]}
+{"timestamp":"2026-12-18T02:54:16.526Z","phase":"after_superstep","superstep":7,"completed":["input","scout_scan","triage_handoff","surgeon_fix","gatekeeper_verify","barista_summary","finalize_report","final"],"next":[]}
+{"timestamp":"2026-12-18T02:54:16.527Z","phase":"finished","superstep":7,"completed":["input","scout_scan","triage_handoff","surgeon_fix","gatekeeper_verify","barista_summary","finalize_report","final"],"next":[]}

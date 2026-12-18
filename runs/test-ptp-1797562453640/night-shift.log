@@ -1,0 +1,33 @@
+2026-12-18T02:54:15.401Z [02:54] system     starting CapyShift night shift test-ptp-1797562453640 on /home/ubuntu/repos/hack-nightshift/demo-target
+2026-12-18T02:54:15.414Z [02:54] omega      checkpoint saved (superstep=0, completed=[input], next=[scout_scan])
+2026-12-18T02:54:15.417Z [02:54] scout      scanning workspace /home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/workspace via SonarQube engine
+2026-12-18T02:54:15.470Z [02:54] scout      found 8 findings (gate=ERROR, baseline tests=PASS)
+2026-12-18T02:54:15.472Z [02:54] omega      checkpoint saved (superstep=1, completed=[input, scout_scan], next=[triage_handoff])
+2026-12-18T02:54:15.729Z [02:54] scout      QUARANTINED javascript:S3776 (src/auth.mjs:16) -> held for morning human review
+2026-12-18T02:54:15.884Z [02:54] triage     queued 7 safe fixes for Surgeon; quarantined 1 risky item(s)
+2026-12-18T02:54:15.884Z [02:54] omega      checkpoint saved (superstep=2, completed=[input, scout_scan, triage_handoff], next=[surgeon_fix])
+2026-12-18T02:54:15.885Z [02:54] surgeon    delegating javascript:S2245 (src/auth.mjs:5) to Tirion worker
+2026-12-18T02:54:15.971Z [02:54] surgeon    applied fix via omega-supervised-worker: Replaced Math.random() session token with crypto.randomBytes(24).
+2026-12-18T02:54:15.971Z [02:54] surgeon    delegating javascript:S2068 (src/auth.mjs:13) to Tirion worker
+2026-12-18T02:54:16.063Z [02:54] surgeon    applied fix via omega-supervised-worker: Replaced plain string equality with crypto.timingSafeEqual for webhook signature verification.
+2026-12-18T02:54:16.063Z [02:54] surgeon    delegating javascript:S3504 (src/pricing.mjs:4) to Tirion worker
+2026-12-18T02:54:16.127Z [02:54] surgeon    applied fix via omega-supervised-worker: Replaced var declaration with block-scoped let.
+2026-12-18T02:54:16.127Z [02:54] surgeon    delegating javascript:S1481 (src/pricing.mjs:5) to Tirion worker
+2026-12-18T02:54:16.203Z [02:54] surgeon    applied fix via omega-supervised-worker: Removed unused local variable legacyTaxRate.
+2026-12-18T02:54:16.203Z [02:54] surgeon    delegating javascript:S2164 (src/pricing.mjs:8) to Tirion worker
+2026-12-18T02:54:16.272Z [02:54] surgeon    applied fix via omega-supervised-worker: Summed exact line-item cents before rounding once to eliminate cent drift.
+2026-12-18T02:54:16.272Z [02:54] surgeon    delegating javascript:S1440 (src/pricing.mjs:17) to Tirion worker
+2026-12-18T02:54:16.335Z [02:54] surgeon    applied fix via omega-supervised-worker: Switched loose equality (==) to strict equality (===).
+2026-12-18T02:54:16.335Z [02:54] surgeon    delegating capyshift:FLAKY_TEST (test/service.test.mjs:40) to Tirion worker
+2026-12-18T02:54:16.407Z [02:54] surgeon    applied fix via omega-supervised-worker: Stabilized flaky cache TTL test by raising tight 5ms window above async delay.
+2026-12-18T02:54:16.409Z [02:54] omega      checkpoint saved (superstep=3, completed=[input, scout_scan, triage_handoff, surgeon_fix], next=[gatekeeper_verify])
+2026-12-18T02:54:16.410Z [02:54] system     entered gatekeeper_verify (awaiting pull-the-plug SIGKILL test)
+2026-12-18T02:54:16.447Z [02:54] system     RESUMING shift test-ptp-1797562453640 from superstep 3 -> next=[gatekeeper_verify]
+2026-12-18T02:54:16.453Z [02:54] gatekeeper running full test suite and SonarQube Quality Gate verification
+2026-12-18T02:54:16.504Z [02:54] sonarqube  quality gate: PASSED (tests=PASS, remaining auto-fixable blockers=0, quarantined=1)
+2026-12-18T02:54:16.505Z [02:54] omega      checkpoint saved (superstep=4, completed=[input, scout_scan, triage_handoff, surgeon_fix, gatekeeper_verify], next=[barista_summary])
+2026-12-18T02:54:16.508Z [02:54] omega      checkpoint saved (superstep=5, completed=[input, scout_scan, triage_handoff, surgeon_fix, gatekeeper_verify, barista_summary], next=[finalize_report])
+2026-12-18T02:54:16.525Z [02:54] barista    morning report ready -> /home/ubuntu/repos/hack-nightshift/runs/test-ptp-1797562453640/morning-report.html
+2026-12-18T02:54:16.526Z [02:54] omega      checkpoint saved (superstep=6, completed=[input, scout_scan, triage_handoff, surgeon_fix, gatekeeper_verify, barista_summary, finalize_report], next=[final])
+2026-12-18T02:54:16.527Z [02:54] omega      checkpoint saved (superstep=7, completed=[input, scout_scan, triage_handoff, surgeon_fix, gatekeeper_verify, barista_summary, finalize_report, final], next=[])
+2026-12-18T02:54:16.527Z [02:54] omega      checkpoint saved (superstep=7, completed=[input, scout_scan, triage_handoff, surgeon_fix, gatekeeper_verify, barista_summary, finalize_report, final], next=[])

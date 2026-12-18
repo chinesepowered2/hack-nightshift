@@ -1,0 +1,34 @@
+{
+  "name": "capyshift",
+  "version": "1.0.0",
+  "description": "CapyShift: A crash-safe night-shift crew of AI agents built with Tirion and Omega that clears SonarQube debt and flaky tests while you sleep.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "shift": "node src/cli.mjs run",
+    "resume": "node src/cli.mjs run --resume",
+    "pull-the-plug": "node src/pull-the-plug.mjs",
+    "dashboard": "node src/dashboard-server.mjs",
+    "report": "node src/cli.mjs report",
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter=lcov --test-reporter-destination=stdout --test-reporter-destination=coverage/lcov.info test/*.test.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "omega",
+    "tirion",
+    "sonarqube",
+    "night-shift",
+    "crash-safe",
+    "capybara"
+  ],
+  "dependencies": {
+    "@future-agi/omega-core": "^1.4.2",
+    "@future-agi/omega-memory": "^1.4.2",
+    "@future-agi/omega-sdk": "^1.4.2"
+  }
+}

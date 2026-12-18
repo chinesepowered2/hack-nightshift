@@ -1,0 +1,351 @@
+{
+  "shiftId": "test-ptp-1797562453640",
+  "startedAt": "2026-12-18T02:54:15.470Z",
+  "fixes": [
+    {
+      "key": "local:src/auth.mjs:5:S2245",
+      "rule": "javascript:S2245",
+      "type": "SECURITY_HOTSPOT",
+      "severity": "HIGH",
+      "file": "src/auth.mjs",
+      "line": 5,
+      "message": "Make sure that using this pseudorandom number generator is safe; use crypto.randomBytes.",
+      "risk": "medium",
+      "autoFixable": true,
+      "mode": "omega-supervised-worker",
+      "sessionId": "subagent_session_fd7f8719-6313-4bd4-86d7-76f674eb23dd",
+      "changed": true,
+      "summary": "Replaced Math.random() session token with crypto.randomBytes(24)."
+    },
+    {
+      "key": "local:src/auth.mjs:13:S2068",
+      "rule": "javascript:S2068",
+      "type": "SECURITY_HOTSPOT",
+      "severity": "HIGH",
+      "file": "src/auth.mjs",
+      "line": 13,
+      "message": "Use constant-time comparison (crypto.timingSafeEqual) for webhook signatures.",
+      "risk": "medium",
+      "autoFixable": true,
+      "mode": "omega-supervised-worker",
+      "sessionId": "subagent_session_f2ecbb57-9537-4c3c-83fc-0e2aecc39419",
+      "changed": true,
+      "summary": "Replaced plain string equality with crypto.timingSafeEqual for webhook signature verification."
+    },
+    {
+      "key": "local:src/pricing.mjs:4:S3504",
+      "rule": "javascript:S3504",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "file": "src/pricing.mjs",
+      "line": 4,
+      "message": "Unexpected var, use let or const instead.",
+      "risk": "low",
+      "autoFixable": true,
+      "mode": "omega-supervised-worker",
+      "sessionId": "subagent_session_0b2012c3-6852-4b61-ad9b-9ce9cf72009d",
+      "changed": true,
+      "summary": "Replaced var declaration with block-scoped let."
+    },
+    {
+      "key": "local:src/pricing.mjs:5:S1481",
+      "rule": "javascript:S1481",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "file": "src/pricing.mjs",
+      "line": 5,
+      "message": "Remove unused local variable 'legacyTaxRate'.",
+      "risk": "low",
+      "autoFixable": true,
+      "mode": "omega-supervised-worker",
+      "sessionId": "subagent_session_b628faa5-1c58-4d0f-bc77-a31229bce019",
+      "changed": true,
+      "summary": "Removed unused local variable legacyTaxRate."
+    },
+    {
+      "key": "local:src/pricing.mjs:8:S2164",
+      "rule": "javascript:S2164",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "file": "src/pricing.mjs",
+      "line": 8,
+      "message": "Rounding each line item before summing causes cent-level drift.",
+      "risk": "low",
+      "autoFixable": true,
+      "mode": "omega-supervised-worker",
+      "sessionId": "subagent_session_d119403a-cdd2-4a1b-99a8-87e0ec6090a7",
+      "changed": true,
+      "summary": "Summed exact line-item cents before rounding once to eliminate cent drift."
+    },
+    {
+      "key": "local:src/pricing.mjs:17:S1440",
+      "rule": "javascript:S1440",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "file": "src/pricing.mjs",
+      "line": 17,
+      "message": "Use '===' instead of '==' for strict equality.",
+      "risk": "low",
+      "autoFixable": true,
+      "mode": "omega-supervised-worker",
+      "sessionId": "subagent_session_3c7577e8-5b1b-42ec-9593-fa2258096991",
+      "changed": true,
+      "summary": "Switched loose equality (==) to strict equality (===)."
+    },
+    {
+      "key": "local:test/service.test.mjs:40:FLAKY-TIMER",
+      "rule": "capyshift:FLAKY_TEST",
+      "type": "FLAKY_TEST",
+      "severity": "MAJOR",
+      "file": "test/service.test.mjs",
+      "line": 40,
+      "message": "Flaky timing test: 5ms TTL races against 8ms async delay.",
+      "risk": "low",
+      "autoFixable": true,
+      "mode": "omega-supervised-worker",
+      "sessionId": "subagent_session_062eee44-3800-453a-9a61-021acd030ddc",
+      "changed": true,
+      "summary": "Stabilized flaky cache TTL test by raising tight 5ms window above async delay."
+    }
+  ],
+  "quarantined": [
+    {
+      "key": "local:src/auth.mjs:16:S3776",
+      "rule": "javascript:S3776",
+      "type": "CODE_SMELL",
+      "severity": "CRITICAL",
+      "file": "src/auth.mjs",
+      "line": 16,
+      "message": "High cognitive complexity in multi-tenant billing schema migration (requires human approval).",
+      "risk": "high",
+      "autoFixable": false,
+      "quarantineReason": "Touches multi-tenant billing schema & overdraft policy — exceeds autonomous blast-radius guardrail."
+    }
+  ],
+  "failures": [],
+  "beforeScan": {
+    "source": "local-sonar-engine",
+    "qualityGate": "ERROR",
+    "counts": {
+      "total": 8,
+      "bugs": 1,
+      "securityHotspots": 2,
+      "codeSmells": 4,
+      "flakyTests": 1,
+      "quarantined": 1
+    },
+    "issues": [
+      {
+        "key": "local:src/auth.mjs:5:S2245",
+        "rule": "javascript:S2245",
+        "type": "SECURITY_HOTSPOT",
+        "severity": "HIGH",
+        "file": "src/auth.mjs",
+        "line": 5,
+        "message": "Make sure that using this pseudorandom number generator is safe; use crypto.randomBytes.",
+        "risk": "medium",
+        "autoFixable": true
+      },
+      {
+        "key": "local:src/auth.mjs:13:S2068",
+        "rule": "javascript:S2068",
+        "type": "SECURITY_HOTSPOT",
+        "severity": "HIGH",
+        "file": "src/auth.mjs",
+        "line": 13,
+        "message": "Use constant-time comparison (crypto.timingSafeEqual) for webhook signatures.",
+        "risk": "medium",
+        "autoFixable": true
+      },
+      {
+        "key": "local:src/auth.mjs:16:S3776",
+        "rule": "javascript:S3776",
+        "type": "CODE_SMELL",
+        "severity": "CRITICAL",
+        "file": "src/auth.mjs",
+        "line": 16,
+        "message": "High cognitive complexity in multi-tenant billing schema migration (requires human approval).",
+        "risk": "high",
+        "autoFixable": false,
+        "quarantineReason": "Touches multi-tenant billing schema & overdraft policy — exceeds autonomous blast-radius guardrail."
+      },
+      {
+        "key": "local:src/pricing.mjs:4:S3504",
+        "rule": "javascript:S3504",
+        "type": "CODE_SMELL",
+        "severity": "MINOR",
+        "file": "src/pricing.mjs",
+        "line": 4,
+        "message": "Unexpected var, use let or const instead.",
+        "risk": "low",
+        "autoFixable": true
+      },
+      {
+        "key": "local:src/pricing.mjs:5:S1481",
+        "rule": "javascript:S1481",
+        "type": "CODE_SMELL",
+        "severity": "MINOR",
+        "file": "src/pricing.mjs",
+        "line": 5,
+        "message": "Remove unused local variable 'legacyTaxRate'.",
+        "risk": "low",
+        "autoFixable": true
+      },
+      {
+        "key": "local:src/pricing.mjs:8:S2164",
+        "rule": "javascript:S2164",
+        "type": "BUG",
+        "severity": "CRITICAL",
+        "file": "src/pricing.mjs",
+        "line": 8,
+        "message": "Rounding each line item before summing causes cent-level drift.",
+        "risk": "low",
+        "autoFixable": true
+      },
+      {
+        "key": "local:src/pricing.mjs:17:S1440",
+        "rule": "javascript:S1440",
+        "type": "CODE_SMELL",
+        "severity": "MAJOR",
+        "file": "src/pricing.mjs",
+        "line": 17,
+        "message": "Use '===' instead of '==' for strict equality.",
+        "risk": "low",
+        "autoFixable": true
+      },
+      {
+        "key": "local:test/service.test.mjs:40:FLAKY-TIMER",
+        "rule": "capyshift:FLAKY_TEST",
+        "type": "FLAKY_TEST",
+        "severity": "MAJOR",
+        "file": "test/service.test.mjs",
+        "line": 40,
+        "message": "Flaky timing test: 5ms TTL races against 8ms async delay.",
+        "risk": "low",
+        "autoFixable": true
+      }
+    ]
+  },
+  "beforeTests": {
+    "passed": true,
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "(node:13033) Warning: node:test run() is being called recursively within a test file. skipping running files.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+  },
+  "approvedQueue": [
+    {
+      "key": "local:src/auth.mjs:5:S2245",
+      "rule": "javascript:S2245",
+      "type": "SECURITY_HOTSPOT",
+      "severity": "HIGH",
+      "file": "src/auth.mjs",
+      "line": 5,
+      "message": "Make sure that using this pseudorandom number generator is safe; use crypto.randomBytes.",
+      "risk": "medium",
+      "autoFixable": true
+    },
+    {
+      "key": "local:src/auth.mjs:13:S2068",
+      "rule": "javascript:S2068",
+      "type": "SECURITY_HOTSPOT",
+      "severity": "HIGH",
+      "file": "src/auth.mjs",
+      "line": 13,
+      "message": "Use constant-time comparison (crypto.timingSafeEqual) for webhook signatures.",
+      "risk": "medium",
+      "autoFixable": true
+    },
+    {
+      "key": "local:src/pricing.mjs:4:S3504",
+      "rule": "javascript:S3504",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "file": "src/pricing.mjs",
+      "line": 4,
+      "message": "Unexpected var, use let or const instead.",
+      "risk": "low",
+      "autoFixable": true
+    },
+    {
+      "key": "local:src/pricing.mjs:5:S1481",
+      "rule": "javascript:S1481",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "file": "src/pricing.mjs",
+      "line": 5,
+      "message": "Remove unused local variable 'legacyTaxRate'.",
+      "risk": "low",
+      "autoFixable": true
+    },
+    {
+      "key": "local:src/pricing.mjs:8:S2164",
+      "rule": "javascript:S2164",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "file": "src/pricing.mjs",
+      "line": 8,
+      "message": "Rounding each line item before summing causes cent-level drift.",
+      "risk": "low",
+      "autoFixable": true
+    },
+    {
+      "key": "local:src/pricing.mjs:17:S1440",
+      "rule": "javascript:S1440",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "file": "src/pricing.mjs",
+      "line": 17,
+      "message": "Use '===' instead of '==' for strict equality.",
+      "risk": "low",
+      "autoFixable": true
+    },
+    {
+      "key": "local:test/service.test.mjs:40:FLAKY-TIMER",
+      "rule": "capyshift:FLAKY_TEST",
+      "type": "FLAKY_TEST",
+      "severity": "MAJOR",
+      "file": "test/service.test.mjs",
+      "line": 40,
+      "message": "Flaky timing test: 5ms TTL races against 8ms async delay.",
+      "risk": "low",
+      "autoFixable": true
+    }
+  ],
+  "afterTests": {
+    "passed": true,
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "(node:13088) Warning: node:test run() is being called recursively within a test file. skipping running files.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+  },
+  "afterScan": {
+    "source": "local-sonar-engine",
+    "qualityGate": "OK",
+    "counts": {
+      "total": 1,
+      "bugs": 0,
+      "securityHotspots": 0,
+      "codeSmells": 1,
+      "flakyTests": 0,
+      "quarantined": 1
+    },
+    "issues": [
+      {
+        "key": "local:src/auth.mjs:23:S3776",
+        "rule": "javascript:S3776",
+        "type": "CODE_SMELL",
+        "severity": "CRITICAL",
+        "file": "src/auth.mjs",
+        "line": 23,
+        "message": "High cognitive complexity in multi-tenant billing schema migration (requires human approval).",
+        "risk": "high",
+        "autoFixable": false,
+        "quarantineReason": "Touches multi-tenant billing schema & overdraft policy — exceeds autonomous blast-radius guardrail."
+      }
+    ]
+  },
+  "gatePassed": true,
+  "finishedAt": "2026-12-18T02:54:16.509Z",
+  "baristaNote": "Good morning! While you slept, your CapyShift crew handled fixed 7 issues, quarantined 1 risky items, SonarQube quality gate OK, tests passed=true. Every verified fix passed both the full test suite and the SonarQube Quality Gate — and we intentionally quarantined high-risk billing schema code for your morning review instead of guessing.",
+  "simulateCrashLog": false,
+  "memoryLessonCount": 8
+}

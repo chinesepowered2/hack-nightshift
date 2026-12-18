@@ -1,0 +1,59 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@future-agi/omega-core':
+        specifier: ^1.4.2
+        version: 1.4.2
+      '@future-agi/omega-memory':
+        specifier: ^1.4.2
+        version: 1.4.2
+      '@future-agi/omega-sdk':
+        specifier: ^1.4.2
+        version: 1.4.2
+
+packages:
+
+  '@future-agi/omega-core@1.4.2':
+    resolution: {integrity: sha512-6Egy0W5OPrCr0QbCMKB22W0nC2V7gN2S4y5ajiEz99E7k1UqKic+fAzjcuJPzmImtXKTuDlsY6GIVkpo+z4hkQ==}
+    engines: {node: '>=22.18.0'}
+
+  '@future-agi/omega-memory@1.4.2':
+    resolution: {integrity: sha512-9k3ddgDhxwW7j10mghJnJexBxhgCpN7IcCDU6boWBDlzwlgLEm2ljQHfkX2vcjQ5xJNnyA7OReF9/bZO7jM5nA==}
+    engines: {node: '>=22.18.0'}
+
+  '@future-agi/omega-sdk@1.4.2':
+    resolution: {integrity: sha512-lPY6xg2bLmAdQjdJ520V8cBPPkjTjSqVLMGHED+EzwkIS9TXEGO90VhzziaU29nGLixD9a7dBGgIG0nD+7lprg==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
+
+  '@future-agi/omega-studio-protocol@1.4.2':
+    resolution: {integrity: sha512-Gt6FMhc1t19e9UyShWoj2PFQ6IlL/eY1AFW+Jp8oPWnHrMHxu+9wTQXSsw+d7Rdmx99lvsSM4C2Hj7kSIF9QcA==}
+    engines: {node: '>=22.18.0'}
+
+snapshots:
+
+  '@future-agi/omega-core@1.4.2':
+    dependencies:
+      '@future-agi/omega-memory': 1.4.2
+
+  '@future-agi/omega-memory@1.4.2': {}
+
+  '@future-agi/omega-sdk@1.4.2':
+    dependencies:
+      '@future-agi/omega-core': 1.4.2
+      '@future-agi/omega-studio-protocol': 1.4.2
+
+  '@future-agi/omega-studio-protocol@1.4.2':
+    dependencies:
+      '@future-agi/omega-core': 1.4.2
