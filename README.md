@@ -124,7 +124,7 @@ Copy `.env.example` to `.env` and set:
 ```bash
 TIRION_ENABLED=1
 SONAR_TOKEN=your_sonarqube_cloud_token
-SONAR_PROJECT_KEY=chinesepowered_hack-nightshift
+SONAR_PROJECT_KEY=chinesepowered2_hack-nightshift
 OMEGA_LIVE_MODEL=openai:gpt-4o-mini
 ```
 
